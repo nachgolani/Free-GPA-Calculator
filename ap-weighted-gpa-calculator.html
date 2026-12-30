@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP weighted GPA calculator</title>
+<meta name="description" content="Calculate your GPA with extra weight for AP, honors and IB classes.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-type="ap">
+<div class="layout">
+<nav aria-label="Calculators">
+  <a href="index.html">Semester GPA</a>
+  <a href="ap-weighted-gpa-calculator.html" aria-current="page">AP weighted GPA</a>
+  <a href="cumulative-gpa-calculator.html">Cumulative GPA</a>
+  <a href="gpa-goal-calculator.html">GPA goal</a>
+  <a href="final-grade-calculator.html">Final grade</a>
+  <a href="grade-percentage-calculator.html">Grade percentage</a>
+  <a href="class-rank-calculator.html">Class rank</a>
+</nav>
+<main>
+
+  <h1>AP weighted GPA calculator</h1>
+  <p class="muted">Enter your courses to see your weighted and unweighted GPA. No account needed, and nothing you type is sent or saved.</p>
+
+  <!-- ===== Results ===== -->
+  <section class="results" aria-live="polite">
+    <div><strong id="unweighted">–</strong><span>Unweighted GPA</span></div>
+    <div><strong id="weighted">–</strong><span>Weighted GPA</span></div>
+    <div><strong id="credits">0</strong><span>Total credits</span></div>
+  </section>
+
+  <!-- ===== Weighting settings ===== -->
+  <h2>Your school’s weighting system</h2>
+  <label for="system">Extra points added for advanced classes</label>
+  <select id="system">
+    <option value="common">Honors +0.5, AP +1.0, IB +1.0</option>
+    <option value="full">Honors, AP and IB all +1.0</option>
+    <option value="half">Honors, AP and IB all +0.5</option>
+    <option value="none">No weighting</option>
+    <option value="custom">Custom values</option>
+  </select>
+  <div class="custom" id="custom" hidden>
+    <label>Honors bonus<input id="bHonors" inputmode="decimal" value="0.5"></label>
+    <label>AP bonus<input id="bAP" inputmode="decimal" value="1"></label>
+    <label>IB bonus<input id="bIB" inputmode="decimal" value="1"></label>
+  </div>
+  <p class="error" id="customError" role="alert"></p>
+  <label><input type="checkbox" id="noD">Don’t add bonus points to D grades</label>
+  <p class="muted">Weighting policies vary by school. Some use different bonuses, cap weighted GPA, or leave out certain classes. Check your student handbook or ask a counselor. F grades never get a bonus here.</p>
+
+  <!-- ===== Courses ===== -->
+  <h2>Courses</h2>
+  <div id="courses"></div>
+  <div class="actions">
+    <button type="button" class="primary" id="add">Add course</button>
+    <button type="button" id="reset">Reset calculator</button>
+  </div>
+
+  <!-- A blank course row. JavaScript copies this for each new course. -->
+  <template id="row">
+    <div class="course">
+      <label class="name">Course name (optional)<input class="title" maxlength="60" placeholder="e.g. Biology"></label>
+      <label>Grade<select class="grade"><option value="">Choose</option></select></label>
+      <label>Class type<select class="type">
+        <option value="regular">Regular</option>
+        <option value="honors">Honors</option>
+        <option value="ap">AP</option>
+        <option value="ib">IB</option>
+      </select></label>
+      <label>Credits<input class="cr" inputmode="decimal" placeholder="e.g. 1"></label>
+      <button type="button" class="remove">Remove</button>
+      <p class="error" role="alert"></p>
+    </div>
+  </template>
+
+  <!-- ===== Formula ===== -->
+  <h2>Formula</h2>
+  <div class="formula">
+    <p><b>GPA = total (grade points × credits) ÷ total credits</b></p>
+    <p class="muted" id="work">Add a grade and credits to see your numbers here.</p>
+  </div>
+
+  <!-- ===== Explanation ===== -->
+  <h2>How GPA is calculated</h2>
+  <p>Each letter grade is worth a number of points. Multiply those points by the course’s credits, add the results for all courses, then divide by the total credits. Courses with more credits affect your GPA more.</p>
+  <p><b>Unweighted GPA</b> treats every class the same, with a maximum of 4.0. <b>Weighted GPA</b> adds a bonus to the grade points for honors, AP or IB classes, so it can be higher than 4.0.</p>
+  <p>Example: an A (4.0) in a 1-credit class and a B (3.0) in a 0.5-credit class give (4.0 + 1.5) ÷ 1.5 = 3.67.</p>
+
+  <h2>Grading scale</h2>
+  <table>
+    <thead><tr><th>Grade</th><th>Points</th></tr></thead>
+    <tbody id="scale"></tbody>
+  </table>
+  <p class="muted">A+ counts as 4.0 on this scale. Pass/fail, incomplete and withdrawn courses usually don’t count, so leave them out.</p>
+
+<h2>How to use this calculator</h2>
+<p>Courses start as AP. Change the class type for other courses, then enter grades and credits.</p>
+<h2>Worked example</h2>
+<p>With +1.0 for AP, an A in an AP class (5.0) and a B in a regular class (3.0), 1 credit each, give a weighted GPA of 4.00 and an unweighted GPA of 3.50.</p>
+<h2>Frequently asked questions</h2>
+<h3>Does every school add 1 point for AP?</h3>
+<p>No. Check your handbook and pick the matching system.</p>
+<h3>Does my AP exam score change my GPA?</h3>
+<p>Usually not. GPA is normally based on the course grade.</p>
+<h2>Related calculators</h2>
+<p><a href="index.html">Semester GPA calculator</a><br><a href="gpa-goal-calculator.html">GPA goal calculator</a></p>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

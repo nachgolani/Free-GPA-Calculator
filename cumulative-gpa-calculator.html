@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cumulative GPA calculator</title>
+<meta name="description" content="Combine semester GPAs and credits into your cumulative GPA.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Calculators">
+  <a href="index.html">Semester GPA</a>
+  <a href="ap-weighted-gpa-calculator.html">AP weighted GPA</a>
+  <a href="cumulative-gpa-calculator.html" aria-current="page">Cumulative GPA</a>
+  <a href="gpa-goal-calculator.html">GPA goal</a>
+  <a href="final-grade-calculator.html">Final grade</a>
+  <a href="grade-percentage-calculator.html">Grade percentage</a>
+  <a href="class-rank-calculator.html">Class rank</a>
+</nav>
+<main>
+<section id="cumulativeView">
+  <h1>Cumulative GPA calculator</h1>
+  <p class="muted">Enter each semester’s GPA and credits. Don’t mix weighted and unweighted GPAs.</p>
+  <div id="semesters"></div><button type="button" id="addSem">Add semester</button>
+  <p class="answer" id="cumulativeOut" aria-live="polite"></p>
+  <p class="muted">Formula: total (semester GPA × credits) ÷ total credits</p>
+</section>
+<template id="semRow">
+  <div class="semester">
+    <label>Semester GPA<input class="sg" inputmode="decimal"></label>
+    <label>Credits<input class="sc" inputmode="decimal"></label>
+    <button type="button">Remove</button>
+  </div>
+</template>
+<h2>How to use this calculator</h2>
+<p>Add one line per semester with its GPA and credits.</p>
+<h2>Worked example</h2>
+<p>3.5 over 15 credits and 3.0 over 12 credits: (52.5 + 36) ÷ 27 = 3.28.</p>
+<h2>Frequently asked questions</h2>
+<h3>Can I just average my semester GPAs?</h3>
+<p>Only if every semester has the same number of credits.</p>
+<h3>Why might my transcript differ?</h3>
+<p>Schools may round differently or treat repeated courses differently.</p>
+<h2>Related calculators</h2>
+<p><a href="index.html">Semester GPA calculator</a><br><a href="gpa-goal-calculator.html">GPA goal calculator</a></p>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

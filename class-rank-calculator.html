@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class rank percentile calculator</title>
+<meta name="description" content="Turn your class rank and class size into a top percentage.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Calculators">
+  <a href="index.html">Semester GPA</a>
+  <a href="ap-weighted-gpa-calculator.html">AP weighted GPA</a>
+  <a href="cumulative-gpa-calculator.html">Cumulative GPA</a>
+  <a href="gpa-goal-calculator.html">GPA goal</a>
+  <a href="final-grade-calculator.html">Final grade</a>
+  <a href="grade-percentage-calculator.html">Grade percentage</a>
+  <a href="class-rank-calculator.html" aria-current="page">Class rank</a>
+</nav>
+<main>
+<section id="rankView">
+  <h1>Class rank calculator</h1>
+  <p class="muted">See where your rank puts you in your class. You need your actual rank, because GPA alone can’t tell you it.</p>
+  <div class="fields"><label>Your class rank (1 is highest)<input id="rRank" inputmode="decimal"></label><label>Students in your class<input id="rSize" inputmode="decimal"></label></div>
+  <p class="answer" id="rankOut" aria-live="polite"></p>
+  <p class="muted">Formula: rank ÷ class size × 100</p>
+</section>
+<h2>How to use this calculator</h2>
+<p>Enter your rank and the number of students in your class.</p>
+<h2>Worked example</h2>
+<p>Rank 15 of 300: 15 ÷ 300 × 100 means you are in the top 5%.</p>
+<h2>Frequently asked questions</h2>
+<h3>Can I find my rank from my GPA?</h3>
+<p>No. You would need everyone else’s GPA, so ask your school.</p>
+<h3>Do all schools rank students?</h3>
+<p>No, some don’t.</p>
+<h2>Related calculators</h2>
+<p><a href="index.html">Semester GPA calculator</a><br><a href="cumulative-gpa-calculator.html">Cumulative GPA calculator</a></p>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade percentage calculator</title>
+<meta name="description" content="Turn points earned into a percentage and letter grade.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Calculators">
+  <a href="index.html">Semester GPA</a>
+  <a href="ap-weighted-gpa-calculator.html">AP weighted GPA</a>
+  <a href="cumulative-gpa-calculator.html">Cumulative GPA</a>
+  <a href="gpa-goal-calculator.html">GPA goal</a>
+  <a href="final-grade-calculator.html">Final grade</a>
+  <a href="grade-percentage-calculator.html" aria-current="page">Grade percentage</a>
+  <a href="class-rank-calculator.html">Class rank</a>
+</nav>
+<main>
+<section id="percentView">
+  <h1>Grade percentage calculator</h1>
+  <p class="muted">Turn a test score into a percentage. Letter cutoffs vary by school.</p>
+  <div class="fields"><label>Points earned<input id="pGot" inputmode="decimal"></label><label>Points possible<input id="pMax" inputmode="decimal"></label></div>
+  <p class="answer" id="percentOut" aria-live="polite"></p>
+  <p class="muted">Formula: points earned ÷ points possible × 100</p>
+</section>
+<h2>How to use this calculator</h2>
+<p>Enter the points you earned and the points possible.</p>
+<h2>Worked example</h2>
+<p>45 out of 50: 45 ÷ 50 × 100 = 90.00%, an A- on the scale used here.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is this my school’s scale?</h3>
+<p>Not necessarily. Letter cutoffs vary by school and teacher.</p>
+<h3>Does 92.999% count as an A?</h3>
+<p>Not here, because A starts at 93%. Your teacher may round differently.</p>
+<h2>Related calculators</h2>
+<p><a href="final-grade-calculator.html">Final grade calculator</a><br><a href="index.html">Semester GPA calculator</a></p>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

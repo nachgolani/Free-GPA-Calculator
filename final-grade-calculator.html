@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final grade calculator</title>
+<meta name="description" content="Find the final exam score you need for the grade you want.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Calculators">
+  <a href="index.html">Semester GPA</a>
+  <a href="ap-weighted-gpa-calculator.html">AP weighted GPA</a>
+  <a href="cumulative-gpa-calculator.html">Cumulative GPA</a>
+  <a href="gpa-goal-calculator.html">GPA goal</a>
+  <a href="final-grade-calculator.html" aria-current="page">Final grade</a>
+  <a href="grade-percentage-calculator.html">Grade percentage</a>
+  <a href="class-rank-calculator.html">Class rank</a>
+</nav>
+<main>
+<section id="finalView">
+  <h1>Final grade calculator</h1>
+  <p class="muted">Find the score you need on your final exam.</p>
+  <div class="fields"><label>Current grade before the final (%)<input id="fNow" inputmode="decimal"></label><label>Final exam weight (%)<input id="fWeight" inputmode="decimal"></label><label>Grade you want in the class (%)<input id="fTarget" inputmode="decimal"></label></div>
+  <p class="answer" id="finalOut" aria-live="polite"></p>
+  <p class="muted">Formula: (target − current × (1 − weight)) ÷ weight, with weight as a decimal</p>
+</section>
+<h2>How to use this calculator</h2>
+<p>Enter your grade before the final, the exam’s weight and your target.</p>
+<h2>Worked example</h2>
+<p>With 88% now, a 20% final and a 90% target: (90 − 88 × 0.8) ÷ 0.2 = 98%.</p>
+<h2>Frequently asked questions</h2>
+<h3>Where do I find the exam weight?</h3>
+<p>Check your syllabus or ask your teacher.</p>
+<h3>What if I need more than 100%?</h3>
+<p>You would need extra credit to reach that target.</p>
+<h2>Related calculators</h2>
+<p><a href="grade-percentage-calculator.html">Grade percentage calculator</a><br><a href="index.html">Semester GPA calculator</a></p>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

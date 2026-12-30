@@ -1,0 +1,64 @@
+/* ===== Colors (change these to restyle the site) ===== */
+:root { color-scheme: light; --blue:#1d4ed8; --ink:#172033; --muted:#566074; --line:#d9dde5; --tint:#f3f6fd; --red:#b42318; }
+
+/* ===== Basic layout ===== */
+* { box-sizing: border-box; }
+body { margin:0; background:#fff; color:var(--ink); font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width:780px; margin:0 auto; padding:32px 16px 56px; }
+h1 { font-size:2rem; line-height:1.2; margin:0 0 4px; letter-spacing:-.02em; }
+h2 { font-size:1.2rem; margin:36px 0 10px; }
+p { margin:0 0 10px; }
+.muted { color:var(--muted); font-size:.92rem; }
+
+/* ===== Results (stays visible at the top while scrolling) ===== */
+.results { position:sticky; top:0; z-index:1; background:var(--tint); border:1px solid var(--line); border-top:3px solid var(--blue); border-radius:8px; margin:20px 0; padding:12px; display:grid; grid-template-columns:repeat(3,1fr); text-align:center; }
+.results div + div { border-left:1px solid var(--line); }
+.results strong { display:block; font-size:2rem; line-height:1.2; color:var(--blue); font-variant-numeric:tabular-nums; }
+.results span { font-size:.85rem; color:var(--muted); }
+
+/* ===== Form controls ===== */
+label { display:block; font-size:.82rem; color:var(--muted); }
+input, select, button { font:inherit; min-height:42px; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--ink); }
+input, select { width:100%; padding:6px 8px; }
+input[type=checkbox] { width:auto; min-height:0; margin-right:6px; }
+button { padding:6px 14px; cursor:pointer; }
+button.primary { background:var(--blue); border-color:var(--blue); color:#fff; }
+:focus-visible { outline:3px solid #7aa2ff; outline-offset:1px; }
+
+/* ===== Course rows ===== */
+.course { display:grid; grid-template-columns:2fr 1fr 1.2fr .8fr auto; gap:8px; align-items:end; padding:10px 0; border-bottom:1px solid var(--line); }
+.error { grid-column:1/-1; color:var(--red); font-size:.85rem; margin:0; }
+.error:empty { display:none; }
+[aria-invalid=true] { border-color:var(--red); }
+.actions { display:flex; gap:8px; margin-top:12px; }
+
+/* ===== Settings, formula, and table ===== */
+.custom { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:10px 0; }
+[hidden] { display:none !important; }
+.formula { border:1px solid var(--line); border-left:3px solid var(--blue); padding:12px; border-radius:6px; overflow-wrap:anywhere; }
+table { width:100%; border-collapse:collapse; text-align:center; font-size:.92rem; }
+th, td { border:1px solid var(--line); padding:4px; }
+
+/* ===== Phones ===== */
+@media (max-width:600px) {
+  .course { grid-template-columns:1fr 1fr 1fr; }
+  .course .name { grid-column:1/-1; }
+  .course button { grid-column:1/-1; }
+  .results strong { font-size:1.6rem; }
+}
+
+/* ===== Sidebar and tool pages ===== */
+.layout { display:grid; grid-template-columns:220px minmax(0,1fr); max-width:1040px; margin:0 auto; }
+nav { padding:32px 12px; border-right:1px solid var(--line); }
+nav a { display:block; padding:9px 12px; border-radius:6px; color:var(--ink); text-decoration:none; }
+nav a[aria-current=page] { background:var(--tint); color:var(--blue); font-weight:600; }
+main { width:100%; }
+.fields { display:grid; gap:10px; max-width:360px; margin:16px 0; }
+.semester { display:grid; grid-template-columns:1fr 1fr auto; gap:8px; align-items:end; margin-bottom:8px; }
+.answer { background:var(--tint); border:1px solid var(--line); border-radius:8px; padding:12px; font-weight:600; }
+@media (max-width:700px) {
+  .layout { display:block; }
+  nav { display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:12px; border-right:0; border-bottom:1px solid var(--line); font-size:.9rem; }
+}
+h3 { font-size:1rem; margin:14px 0 4px; }
+main a { color:var(--blue); }

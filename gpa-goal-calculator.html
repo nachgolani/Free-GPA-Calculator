@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPA goal calculator</title>
+<meta name="description" content="Find the average GPA you need to reach your target.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Calculators">
+  <a href="index.html">Semester GPA</a>
+  <a href="ap-weighted-gpa-calculator.html">AP weighted GPA</a>
+  <a href="cumulative-gpa-calculator.html">Cumulative GPA</a>
+  <a href="gpa-goal-calculator.html" aria-current="page">GPA goal</a>
+  <a href="final-grade-calculator.html">Final grade</a>
+  <a href="grade-percentage-calculator.html">Grade percentage</a>
+  <a href="class-rank-calculator.html">Class rank</a>
+</nav>
+<main>
+<section id="goalView">
+  <h1>GPA goal calculator</h1>
+  <p class="muted">Find the average GPA you need in your remaining credits.</p>
+  <div class="fields"><label>Current GPA<input id="gNow" inputmode="decimal"></label><label>Credits completed<input id="gDone" inputmode="decimal"></label><label>Target GPA<input id="gTarget" inputmode="decimal"></label><label>Credits remaining<input id="gLeft" inputmode="decimal"></label></div>
+  <p class="answer" id="goalOut" aria-live="polite"></p>
+  <p class="muted">Formula: (target × all credits − current × completed credits) ÷ remaining credits</p>
+</section>
+<h2>How to use this calculator</h2>
+<p>Enter your current GPA, completed credits, target and remaining credits.</p>
+<h2>Worked example</h2>
+<p>With 3.0 over 60 credits, a target of 3.2 and 30 credits left: (288 − 180) ÷ 30 = 3.60.</p>
+<h2>Frequently asked questions</h2>
+<h3>What if the answer is above 4.0?</h3>
+<p>You can’t reach it unweighted. Weighted classes may help if your school counts them.</p>
+<h3>Which GPA should I enter?</h3>
+<p>Use weighted or unweighted for both current and target, not a mix.</p>
+<h2>Related calculators</h2>
+<p><a href="cumulative-gpa-calculator.html">Cumulative GPA calculator</a><br><a href="index.html">Semester GPA calculator</a></p>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
